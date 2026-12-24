@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1, 24 December 2026
+
+- A goon no longer asks before every change in its own job folder when the Goons folder lies behind a link or a Windows short name
+- An answer that arrives after its chat was deleted leaves nothing behind
+
 ## 0.1.0, 24 December 2026
 
 The first public version.

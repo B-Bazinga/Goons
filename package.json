@@ -1,6 +1,6 @@
 {
   "name": "goons",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A team of AI bots on your own computer. Got a job? Send the goons.",
   "license": "MIT",
   "homepage": "https://send-goons.vercel.app",
