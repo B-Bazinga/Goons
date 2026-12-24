@@ -7,3 +7,4 @@ dist/
 .verity/
 AGENTS.md
 CREDITS.md
+.env*
