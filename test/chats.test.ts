@@ -142,3 +142,10 @@ test('the drawing room is locked in and has nothing to load', async () => {
   // two scripts, and no end of one hidden inside the library
   expect(t.match(/<\/script/gi)!.length).toBe(2); expect(t.length).toBeGreaterThan(1e6)
 })
+test('an answer that comes after its chat was deleted leaves nothing behind', async () => {
+  let late: Run | undefined
+  answer = (r) => { late = r }
+  await call('say', { room: 'chat:late01', text: 'Are you there?' }); await until(() => late)
+  await call('chat-drop', { ids: ['chat:late01'] }); give(late!, { kind: 'talk', reply: 'Here I am.', title: '', done: [] }); await Bun.sleep(30)
+  expect(store.all('messages').some((m) => m.room === 'chat:late01')).toBe(false)
+})

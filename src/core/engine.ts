@@ -81,7 +81,9 @@ export class Engine {
   message(room: string, from: string, text: string, kind: MessageKind = 'text', more: Partial<Message> = {}) {
     const c = room.startsWith('chat:') && this.store.get('chats', room)
     if (c) this.store.put('chats', { ...c, last: Date.now(), ...(from === 'you' ? { archived: undefined } : {}) })
-    return this.store.put('messages', { id: newId(), at: Date.now(), room, from, kind, text, ...more })
+    const m: Message = { id: newId(), at: Date.now(), room, from, kind, text, ...more }
+    // an answer may still be on its way when its chat is deleted: then nobody is there to read it
+    return room.startsWith('chat:') && !this.store.get('chats', room) ? m : this.store.put('messages', m)
   }
   /** the project a room belongs to: a chat may be in one, and so are the jobs given there */
   private project(room?: string) {
