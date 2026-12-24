@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The guide
+    url: https://send-goons.vercel.app/docs/help/
+    about: The usual problems, and what to do about them
+  - name: Something about security
+    url: https://github.com/B-Bazinga/Goons/security/advisories/new
+    about: Please report it here, where only maintainers can read it

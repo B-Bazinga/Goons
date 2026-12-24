@@ -1,0 +1,18 @@
+name: Something is wrong
+description: A thing that doesn't work, looks off or got lost
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: "What did you do, what did you expect, and what happened instead? Pictures help." }
+    validations: { required: true }
+  - type: dropdown
+    id: ai
+    attributes: { label: Which AI was working?, options: ["Claude", "ChatGPT", "Gemini", "OpenCode", "A key", "A model on my computer", "None, or not sure"] }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version of Goons and of Windows, placeholder: "0.1.0 on Windows 11. Settings, About shows it" }
+    validations: { required: true }
+  - type: markdown
+    attributes: { value: "Everyone can read this. Please leave out keys, mails and names." }

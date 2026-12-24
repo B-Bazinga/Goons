@@ -1,0 +1,11 @@
+name: An idea
+description: Something Goons could do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: { label: What are you trying to get done?, description: "The job you have in mind, and where Goons gets in the way." }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What would help? }
