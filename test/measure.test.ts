@@ -5,10 +5,11 @@ import { join } from 'node:path'
 import { Hooks } from '../src/core/hooks'
 import { measure, told } from '../src/core/measure'
 import { decide } from '../src/core/rules'
+import { truly } from '../src/core/store'
 import { step } from '../src/core/workers/own'
 import type { Action } from '../src/shared/types'
 
-const dir = mkdtempSync(join(tmpdir(), 'goons-measure-')), MB = 2 ** 20
+const dir = truly(mkdtempSync(join(tmpdir(), 'goons-measure-'))), MB = 2 ** 20
 const put = (p: string, mb: number) => { mkdirSync(join(dir, p, '..'), { recursive: true }); writeFileSync(join(dir, p), Buffer.alloc(mb * MB, 1)) }
 put('big/a/film.bin', 30); put('big/b.bin', 10); put('small/c.bin', 5); put('top.bin', 3); put('safe/.ssh/id_rsa', 4)
 linkSync(join(dir, 'big/a/film.bin'), join(dir, 'small/same film.bin'))

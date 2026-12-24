@@ -1,12 +1,17 @@
 import { Database } from 'bun:sqlite'
 import { randomUUID } from 'node:crypto'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, realpathSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import type { All, Table } from '../shared/types'
 
-export const home = process.env.GOONS_HOME || join(homedir(), '.goons')
-export const work = process.env.GOONS_WORK || join(homedir(), 'Goons')
+/** Where a folder really is, also when the way there is a link or a Windows short name. The rules compare real places, so these two must be real as well. */
+export function truly(p: string): string {
+  try { return realpathSync.native(p) } catch { /* not made yet */ }
+  try { return join(realpathSync.native(dirname(p)), basename(p)) } catch { return p }
+}
+export const home = truly(process.env.GOONS_HOME || join(homedir(), '.goons'))
+export const work = truly(process.env.GOONS_WORK || join(homedir(), 'Goons'))
 export const newId = () => randomUUID().slice(0, 13)
 
 const TABLES: Table[] = ['bots', 'jobs', 'messages', 'asks', 'deeds', 'plans', 'settings', 'usage', 'connections', 'flows', 'lessons', 'chats', 'projects']
