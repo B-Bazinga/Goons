@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.vercel/
+# notes and tools of whoever works on it
+.claude/
+.verity/
+AGENTS.md
+CREDITS.md

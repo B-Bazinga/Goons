@@ -1,0 +1,7 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "files": { "includes": ["src/**/*.ts", "test/**", "scripts/**", "site/**/*.ts", "!site/dist", "!src/ui/bots/**", "!src/ui/icons.ts", "!src/ui/logos.ts"] },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": { "rules": { "recommended": true, "suspicious": { "noExplicitAny": "off", "noAssignInExpressions": "off", "noControlCharactersInRegex": "off" }, "style": { "noNonNullAssertion": "off" }, "complexity": { "useOptionalChain": "off" } } }
+}

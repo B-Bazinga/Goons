@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.woff2 binary
+src/shared/catalog.json linguist-generated
+src/ui/icons.ts linguist-generated
+src/ui/logos.ts linguist-generated
+src/ui/bots/bloub/** linguist-vendored
